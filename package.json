@@ -1,0 +1,80 @@
+{
+  "name": "clipforge-audio",
+  "version": "0.1.0",
+  "description": "Finds gunshots and other sound events against each recording's own noise floor, tracks beats and drops in music, and renders beat-synced highlight cuts with FFmpeg.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/X3KLE/clipforge-audio.git"
+  },
+  "homepage": "https://github.com/X3KLE/clipforge-audio#readme",
+  "bugs": {
+    "url": "https://github.com/X3KLE/clipforge-audio/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "clipforge-audio": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "node scripts/clean.mjs && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node scripts/test.mjs",
+    "bench": "npm run build && node bench/run.mjs",
+    "demo": "npm run build && node examples/demo.mjs",
+    "check:leaks": "node scripts/check-leaks.mjs",
+    "prepublishOnly": "npm run typecheck && npm test && npm run check:leaks"
+  },
+  "keywords": [
+    "audio",
+    "gunshot-detection",
+    "onset-detection",
+    "transient-detection",
+    "beat-tracking",
+    "beat-detection",
+    "drop-detection",
+    "tempo",
+    "bpm",
+    "ffmpeg",
+    "montage",
+    "highlights",
+    "video-editing",
+    "gameplay",
+    "dsp"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "ffmpeg-static": ">=5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "ffmpeg-static": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "ffmpeg-static": "^5.3.0",
+    "typescript": "^5.9.3"
+  },
+  "allowScripts": {
+    "ffmpeg-static@5.3.0": true
+  }
+}

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.tgz
+*.mp4
+*.wav
+demo-out/
+coverage/
+.env
+.env.*
+.DS_Store
+Thumbs.db
